@@ -1,0 +1,17 @@
+project: "SDM_Canola_Pipeline"
+target_crs: "EPSG:4326"
+target_resolution: 0.01  # Approximately 1km, ideal for SDM
+nodata_value: -9999
+
+variables:
+  continuous:
+    - ndvi_media_abr_ago        # OBRIGATÓRIA para SDM
+    - ndvi_min_abr_ago
+    - t2m_media_abr_ago
+    - precipitacao_acumulada_abr_ago
+    - dias_geada_abr_ago
+    - evapotranspiracao         # Reativada se disponível
+    - altitude
+  categorical:
+    - uso_do_solo               # Importante para contexto ambiental
+    - dias_calor                # Gerado como preditor derivado

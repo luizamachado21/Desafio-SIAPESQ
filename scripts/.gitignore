@@ -1,0 +1,7 @@
+# Ignorar arquivos pesados e cache do Python
+data/
+outputs/rasters/
+__pycache__/
+
+# Ignorar arquivos de ambiente virtual (se houver)
+.env
