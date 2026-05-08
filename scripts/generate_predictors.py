@@ -6,10 +6,10 @@ def generate_temperature_celsius(temperature_raster, output_path):
     if not os.path.exists(temperature_raster): return False
     da = rxr.open_rasterio(temperature_raster).squeeze()
     
-    # Salva apenas o que é maior que -50 (joga o NoData -9999 fora)
+    # Retira NoData
     da_valid = da.where(da > -50)
     
-    # Se o valor máximo for maior que 150, é Kelvin. Se não, já é Celsius!
+    # Se o valor máximo for maior que 150, é Kelvin. Conferindo isso. 
     if float(da_valid.max()) > 150:
         da_celsius = da_valid - 273.15
     else:

@@ -13,8 +13,7 @@ def validate_raster(filepath, expected_crs, expected_res):
     os.makedirs('outputs/maps', exist_ok=True)
     fig, ax = plt.subplots(figsize=(8, 6))
     
-    # A REGRA INFALÍVEL PARA LIMPAR A "FOTO":
-    # Remove qualquer absurdo (como o -9999 e o -32768) da visualização
+    
     da_plot = da.where(da > -1000)
     
     # Cores inteligentes
